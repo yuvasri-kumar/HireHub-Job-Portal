@@ -1,0 +1,14 @@
+API SPECIFICATION — E-Commerce Platform (v2.0)
+================================================
+Base URL: https://api.shopnest.local/v2
+
+GET  /products              Query: ?q=shoes&cat=3&min=500&max=2000&page=1 → ProductPage
+GET  /products/{id}                                                         → Product
+POST /cart                  Auth: Bearer  Body: {product_id, qty}          → Cart
+GET  /cart                  Auth: Bearer                                    → Cart[]
+DELETE /cart/{item_id}      Auth: Bearer                                    → 204
+POST /checkout              Auth: Bearer  Body: {address_id, coupon?}      → OrderDraft
+POST /orders                Auth: Bearer  Body: {draft_id, payment_method} → Order
+GET  /orders                Auth: Bearer  Query: ?status=Delivered          → Order[]
+POST /orders/{id}/return    Auth: Bearer  Body: {reason, items[]}           → ReturnRequest
+POST /reviews               Auth: Bearer  Body: {product_id, rating, body} → Review
