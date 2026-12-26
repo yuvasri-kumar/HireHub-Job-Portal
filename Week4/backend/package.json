@@ -1,0 +1,22 @@
+{
+  "name": "hirehub-backend",
+  "private": true,
+  "version": "1.1.0",
+  "type": "module",
+  "engines": {
+    "node": ">=22.13"
+  },
+  "scripts": {
+    "start": "node --env-file-if-exists=../.env server/index.js",
+    "dev": "node --env-file-if-exists=../.env --watch server/index.js",
+    "test": "node --test"
+  },
+  "dependencies": {
+    "bcrypt": "^6.0.0",
+    "express": "^5.3.0",
+    "jsonwebtoken": "^9.0.3",
+    "multer": "^2.5.0",
+    "sanitize-html": "^2.18.2",
+    "pg": "^8.13.1"
+  }
+}

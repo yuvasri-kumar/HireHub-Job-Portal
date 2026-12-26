@@ -1,10 +1,11 @@
 .env
-**/node_modules/
-**/dist/
-backend/server/uploads/
-*.log
-.DS_Store
-
 .env.*
 !.env.example
+**/node_modules/
+**/dist/
 **/build/
+**/uploads/
+*.log
+.DS_Store
+Thumbs.db
+coverage/

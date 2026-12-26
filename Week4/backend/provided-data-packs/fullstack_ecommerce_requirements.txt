@@ -1,0 +1,34 @@
+FULLSTACK PROJECT REQUIREMENTS — E-Commerce Platform
+=====================================================
+CLIENT: Mid-size online retailer (fashion + electronics vertical)
+TECH STACK: Next.js 14 + Node.js (Express) + PostgreSQL + Redis + Elasticsearch
+
+CORE MODULES:
+1. Product Catalogue & Search
+   - Full-text search (Elasticsearch), faceted filters (brand/price/rating)
+   - Product variants (size/colour), image gallery, zoom
+   - Real-time stock indicator
+
+2. Cart & Checkout
+   - Guest + logged-in cart, cart persistence across devices
+   - Address management, pincode-based delivery estimation
+   - Coupon / promo code engine
+
+3. Order Management
+   - OMS workflow: Pending → Packed → Shipped → Delivered
+   - Tracking integration stub (Shiprocket/Delhivery)
+   - Partial fulfilment, split-shipment support
+
+4. Payments
+   - Razorpay integration (UPI, card, EMI, COD)
+   - Refund & returns workflow (RMA)
+
+5. Seller/Admin Panel
+   - Catalogue management, bulk upload via CSV
+   - Order fulfilment dashboard, returns management
+   - Revenue analytics, top SKUs, return rates
+
+NON-FUNCTIONAL:
+   - Core Web Vitals: LCP < 2.5s on mobile (images via CDN + lazy load)
+   - PCI-DSS: no card data stored; tokenised via Razorpay Vault
+   - API rate limiting: 100 req/min per IP
